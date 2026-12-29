@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
+/* Satoshi — variable font via Fontshare (free commercial use) */
+@font-face {
+  font-family: "Satoshi";
+  src: url("https://api.fontshare.com/v2/fonts/satoshi/fonts/Satoshi-Variable.woff2")
+    format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("https://api.fontshare.com/v2/fonts/satoshi/fonts/Satoshi-VariableItalic.woff2")
+    format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm editorial palette */
+  --canvas: #f7f5f1;
+  --canvas-raised: #fbfaf7;
+  --ink: #111110;
+  --ink-soft: #4a4843;
+  --ink-faint: #8a877f;
+  --accent: #1f3bd4;
+  --accent-soft: #6a80e8;
+  --line: #e2ded6;
+
+  /* Deep charcoal surface — for the closing finale + dark sections */
+  --charcoal: #16171a;
+  --charcoal-raised: #1e2024;
+  --on-dark: #f4f3ef;
+  --on-dark-soft: #a7a69f;
+  --line-dark: #333338;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-canvas-raised: var(--canvas-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-raised: var(--charcoal-raised);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-soft: var(--on-dark-soft);
+  --color-line-dark: var(--line-dark);
+
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-fraunces), "Satoshi", Georgia, serif;
+
+  /* Editorial type scale — large, confident jumps */
+  --text-display: clamp(3rem, 9vw, 8rem);
+  --text-h1: clamp(2.5rem, 6vw, 5rem);
+  --text-h2: clamp(1.9rem, 4vw, 3.25rem);
+  --text-h3: clamp(1.35rem, 2vw, 1.75rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01";
+  letter-spacing: -0.011em;
+}
+
+/* Editorial display serif — expressive optical axes for large headlines */
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.font-display em,
+.font-display .italic {
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 40, "WONK" 1;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--canvas);
+}
+
+/* Measured line-length for editorial body copy */
+.measure {
+  max-width: 62ch;
+}
+.measure-wide {
+  max-width: 74ch;
+}
+
+/* Accent underline that sweeps in on hover */
+.link-sweep {
+  position: relative;
+  display: inline-block;
+}
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-sweep:hover::after {
+  transform: scaleX(1);
+}
+
+/* Dark-surface variant — full standalone sweep */
+.link-sweep-dark {
+  position: relative;
+  display: inline-block;
+}
+.link-sweep-dark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: var(--accent-soft);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-sweep-dark:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
