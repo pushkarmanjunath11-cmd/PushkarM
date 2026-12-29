@@ -147,14 +147,25 @@ export default function SelectedWork() {
         </div>
       </Reveal>
 
-      {/* Project 03 — quieter, smaller, editorial coming-soon treatment */}
+      {/* Project 03 — quieter, editorial: caption left, image right */}
       <Reveal>
         <div className="mt-28 grid items-center gap-10 md:mt-40 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-7">
-            <ComingSoonFrame />
-          </div>
-          <div className="md:col-span-4 md:col-start-9">
+          <div className="md:col-span-4">
             <Caption project={p3} />
+          </div>
+          <div className="md:col-span-7 md:col-start-6">
+            {p3.image ? (
+              <a
+                href={p3.url!}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block"
+              >
+                <BrowserFrame image={p3.image} alt={`${p3.name} website`} />
+              </a>
+            ) : (
+              <ComingSoonFrame />
+            )}
           </div>
         </div>
       </Reveal>

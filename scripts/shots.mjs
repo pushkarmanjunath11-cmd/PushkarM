@@ -10,6 +10,7 @@ const OUT = path.join(process.cwd(), "public", "work");
 const targets = [
   { url: "https://meridian-ivory-one.vercel.app/", file: "meridian.png" },
   { url: "https://forgeathletics-steel.vercel.app/", file: "forge.png" },
+  { url: "https://elanstudio-seven.vercel.app/", file: "salon.png" },
 ];
 
 // Capture at 2x for crisp retina previews; next/image downsizes per `sizes`.

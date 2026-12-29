@@ -50,13 +50,14 @@ export const projects: (Project & { image?: ProjectImage })[] = [
   },
   {
     index: "03",
-    name: "Salon Project",
-    discipline: "Beauty & Grooming",
+    name: "ÉLAN Studio",
+    discipline: "Salon & Spa",
     description:
-      "An upcoming brand and booking experience for a modern salon — identity, layout and an elegant appointment flow. Currently in design.",
+      "An elegant brand and booking experience for a luxury unisex salon and spa. Refined editorial identity, a calm services layout and a frictionless path to booking an appointment.",
     year: "2026",
-    url: null,
-    status: "coming-soon",
+    url: "https://elanstudio-seven.vercel.app/",
+    status: "live",
+    image: { src: "/work/salon.png", width: 1440, height: 900 },
   },
 ];
 
